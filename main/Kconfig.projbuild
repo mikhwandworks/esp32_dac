@@ -1,0 +1,75 @@
+menu "ESP32-WROVER PCM5102A A2DP Sink"
+
+    config BT_DEVICE_NAME
+        string "Bluetooth Device Name"
+        default "ESP32-WROVER-DAC"
+        help
+            Name shown when pairing from your phone.
+
+    menu "PCM5102A I2S Pins"
+        config I2S_BCK_PIN
+            int "I2S BCK (Bit Clock) GPIO"
+            default 27
+            range 0 33
+            help
+                GPIO connected to PCM5102A BCK pin.
+                Avoid GPIOs 6-11 (flash) and 16-17 (WROVER PSRAM).
+
+        config I2S_LRCK_PIN
+            int "I2S LRCK (Word Select / LCK) GPIO"
+            default 25
+            range 0 33
+            help
+                GPIO connected to PCM5102A LCK / LRCK pin.
+                Avoid GPIOs 6-11 (flash) and 16-17 (WROVER PSRAM).
+
+        config I2S_DATA_PIN
+            int "I2S DATA (DIN) GPIO"
+            default 26
+            range 0 33
+            help
+                GPIO connected to PCM5102A DIN pin.
+                Avoid GPIOs 6-11 (flash) and 16-17 (WROVER PSRAM).
+
+        config I2S_DEFAULT_SAMPLE_RATE
+            int "Default I2S Sample Rate (Hz)"
+            default 44100
+            range 8000 192000
+            help
+                Initial I2S sample rate before Bluetooth negotiates a codec.
+    endmenu
+
+    menu "Audio & Earbud Settings"
+        config AUDIO_RING_FRAMES
+            int "Audio Ring Buffer Size (stereo frames)"
+            default 4096
+            range 1024 8192
+            help
+                Internal SRAM Q1.31 stereo ring size in frames (8 bytes/frame).
+                4096 frames = 32 KB (~42 ms at 96 kHz, ~93 ms at 44.1 kHz).
+
+        config AUDIO_RENDER_FRAMES
+            int "Audio Render Chunk Size (frames)"
+            default 256
+            range 64 1024
+            help
+                Number of stereo frames written per I2S DMA chunk.
+
+        config AUDIO_INITIAL_VOLUME
+            int "Initial Volume (0-127)"
+            default 80
+            range 0 127
+            help
+                Starting volume level before the phone sends an AVRCP volume update.
+                80 (~63%) avoids sudden loud bursts in earbuds.
+
+        config AUDIO_VOLUME_CURVE_PERCEPTUAL
+            bool "Use Perceptual (Squared) Volume Curve for Earbuds"
+            default y
+            help
+                Applies a quadratic volume curve so low phone volume steps are
+                comfortable on sensitive earbuds connected directly to PCM5102A.
+                Disable for linear AVRCP scaling.
+    endmenu
+
+endmenu

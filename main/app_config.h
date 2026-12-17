@@ -1,0 +1,15 @@
+#pragma once
+
+#include "sdkconfig.h"
+
+#define APP_BT_DEVICE_NAME              CONFIG_BT_DEVICE_NAME
+
+#define APP_I2S_PORT                    I2S_NUM_0
+#define APP_I2S_BCK_PIN                 CONFIG_I2S_BCK_PIN
+#define APP_I2S_LRCK_PIN                CONFIG_I2S_LRCK_PIN
+#define APP_I2S_DATA_PIN                CONFIG_I2S_DATA_PIN
+#define APP_I2S_DEFAULT_SR              CONFIG_I2S_DEFAULT_SAMPLE_RATE
+
+#define APP_AUDIO_RING_FRAMES           CONFIG_AUDIO_RING_FRAMES
+#define APP_AUDIO_RENDER_FRAMES         CONFIG_AUDIO_RENDER_FRAMES
+#define APP_AUDIO_INITIAL_VOLUME        CONFIG_AUDIO_INITIAL_VOLUME
