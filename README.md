@@ -80,3 +80,4 @@ cd esp-idf
 - High-resolution Bluedroid codec extensions (`components/bt/`) are sourced from [WillyBilly06/ESP32-A2DP-SINK-WITH-CODECS-UPDATED](https://github.com/WillyBilly06/ESP32-A2DP-SINK-WITH-CODECS-UPDATED).
 - Codec libraries (`libldac-dec`, `libfreeaptx`, `libaac-lc` / Helix AAC, `opus`, `sbc`) and ESP-IDF components retain their respective upstream licenses.
 # esp32_dac
+# esp32_dac
